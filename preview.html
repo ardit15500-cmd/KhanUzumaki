@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidature — Clan Uzumaki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Zilla+Slab:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141a10;
+    --ink-soft:#181f13;
+    --parchment:#f1e8d0;
+    --parchment-dim:#c7bb96;
+    --parchment-paper:#e7d9ae;
+    --parchment-paper-dark:#d8c692;
+    --orange:#c9682b;
+    --orange-dark:#8a4416;
+    --seal-red:#a4272c;
+    --green:#3d6b3f;
+    --green-dark:#284a2c;
+    --gold:#c9a24b;
+    --line:rgba(241,232,208,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(201,104,43,0.22), transparent 45%),
+      radial-gradient(ellipse at 85% 15%, rgba(61,107,63,0.24), transparent 42%),
+      var(--ink);
+    color:var(--parchment);
+    font-family:'Zilla Slab', serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .noise{
+    position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:999;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--orange);color:var(--ink);}
+
+  /* ---------- PARCHMENT FIBER TEXTURE (reusable) ---------- */
+  .parchment-tex{
+    background-color:var(--parchment-paper);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.04' numOctaves='3' seed='7' result='n'/%3E%3CfeColorMatrix in='n' type='matrix' values='0 0 0 0 0.55  0 0 0 0 0.44  0 0 0 0 0.24  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.15), transparent 60%),
+      radial-gradient(ellipse at 80% 85%, rgba(0,0,0,0.10), transparent 55%);
+    color:#241a0c;
+    box-shadow:inset 0 0 40px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  /* ---------- FUDA (talismans fuinjutsu en fond) ---------- */
+  .bg-fuda{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .fuda{
+    position:absolute;width:118px;height:300px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.04' numOctaves='3' seed='4' result='n'/%3E%3CfeColorMatrix in='n' type='matrix' values='0 0 0 0 0.55  0 0 0 0 0.44  0 0 0 0 0.24  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, var(--parchment-paper), var(--parchment-paper-dark));
+    border:1px solid rgba(36,26,12,0.35);
+    box-shadow:0 14px 34px rgba(0,0,0,0.4);
+    opacity:.16;
+  }
+  .fuda::before{
+    content:"";position:absolute;top:10px;left:10px;right:10px;bottom:10px;
+    border:1px solid var(--seal-red);
+  }
+  .fuda .kanji-col{
+    position:absolute;top:26px;bottom:56px;left:0;right:0;
+    writing-mode:vertical-rl;text-orientation:upright;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Zilla Slab',serif;font-weight:700;font-size:19px;
+    letter-spacing:6px;color:var(--seal-red);
+  }
+  .fuda .fuda-band{position:absolute;top:0;left:0;right:0;height:9px;background:var(--orange);}
+  .fuda .fuda-band.bottom{top:auto;bottom:0;background:var(--green);}
+  .fuda .fuda-seal{
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+    width:44px;height:44px;border-radius:50%;
+    border:2.5px solid var(--seal-red);
+  }
+  .divider{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 24px;opacity:.55;}
+  .divider::before,.divider::after{content:"";height:1px;width:120px;background:linear-gradient(90deg, transparent, var(--line));}
+  .divider::after{background:linear-gradient(90deg, var(--line), transparent);}
+  .divider svg{width:30px;height:30px;animation:spin 18s linear infinite;flex-shrink:0;}
+
+  /* ---------- SEAL STAMP ---------- */
+  .seal{
+    position:absolute;width:92px;height:92px;pointer-events:none;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    opacity:.92;mix-blend-mode:multiply;
+  }
+  .seal.on-dark{mix-blend-mode:normal;opacity:.85;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:92vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:60px 20px 70px;border-bottom:1px solid var(--line);
+  }
+  .spiral{
+    width:150px;height:150px;margin-bottom:26px;
+    animation:spin 14s linear infinite, fadein .9s ease forwards;
+    opacity:0;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes fadein{to{opacity:1;}}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;letter-spacing:.35em;font-size:12px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:16px;
+    opacity:0;animation:rise .8s ease forwards .15s;
+  }
+  .hero h1{
+    font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,11vw,120px);
+    letter-spacing:.03em;margin:0;line-height:.92;color:var(--parchment);
+    text-shadow:0 0 50px rgba(201,104,43,0.35);
+    opacity:0;animation:rise .9s ease forwards .3s;
+  }
+  .hero h1 span{color:var(--orange);}
+  .hero .kanji{
+    font-size:clamp(20px,3vw,30px);color:var(--orange);letter-spacing:.4em;margin-top:18px;
+    font-family:'Zilla Slab',serif;opacity:0;animation:rise .9s ease forwards .45s;
+  }
+  .hero p.sub{
+    max-width:560px;margin:24px auto 0;font-size:17px;line-height:1.7;color:var(--parchment-dim);
+    font-style:italic;opacity:0;animation:rise .9s ease forwards .6s;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .scroll-cta{
+    margin-top:56px;font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.2em;
+    color:var(--parchment-dim);animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+  .hero .seal{top:8%;right:6%;width:110px;height:110px;}
+  @media(max-width:640px){.hero .seal{width:70px;height:70px;top:4%;right:5%;}}
+
+  /* ---------- SECTIONS ---------- */
+  section{max-width:900px;margin:0 auto;padding:100px 24px;position:relative;z-index:1;}
+  .hero,footer{position:relative;z-index:1;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block;
+  }
+  h2.title{
+    font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,54px);
+    letter-spacing:.03em;margin:0 0 36px;color:var(--parchment);
+  }
+  h2.title::after{content:"";display:block;width:64px;height:3px;background:var(--orange);margin-top:14px;}
+
+  /* ---------- HRP ---------- */
+  .hrp-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;}
+  .hrp-grid p{font-size:16px;line-height:1.8;color:var(--parchment-dim);margin:0;}
+  .hrp-box{
+    border:1px solid var(--line);padding:20px 26px;min-width:180px;text-align:center;
+    background:rgba(241,232,208,0.03);
+  }
+  .hrp-box .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--parchment-dim);text-transform:uppercase;}
+  .hrp-box .v{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--parchment);margin-top:6px;}
+
+  /* ---------- IDENTITY DOSSIER (parchment scroll) ---------- */
+  .dossier{
+    position:relative;
+    display:grid;grid-template-columns:1fr;gap:40px;
+    padding:36px;
+    clip-path:polygon(0% 1.5%,2% 0%,98% .5%,100% 2%,99.3% 97%,97% 100%,3% 99.3%,.5% 96%);
+  }
+  .id-fields{display:flex;flex-direction:column;gap:16px;justify-content:center;}
+  .id-row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted rgba(36,26,12,0.35);padding-bottom:10px;}
+  .id-row .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#6b5a37;}
+  .id-row .v{font-family:'Zilla Slab',serif;font-size:16px;color:#241a0c;font-weight:700;text-align:right;}
+
+  /* ---------- PSYCHOLOGY ---------- */
+  .psy-quote{
+    font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3.4vw,34px);
+    color:var(--orange);line-height:1.25;margin:0 0 28px;letter-spacing:.02em;
+  }
+  .lore p{font-size:16px;line-height:1.85;color:var(--parchment-dim);margin:0 0 18px;}
+  .lore p:last-child{margin-bottom:0;}
+  .lore strong{color:var(--parchment);}
+
+  /* ---------- COMBAT/OBJECTIF CARDS ---------- */
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);}
+  .cat{background:var(--ink);padding:28px 26px;transition:background .25s ease;}
+  .cat:hover{background:rgba(61,107,63,0.12);}
+  .cat .num{font-family:'JetBrains Mono',monospace;color:var(--orange);font-size:12px;letter-spacing:.2em;}
+  .cat h3{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:.03em;margin:8px 0 8px;color:var(--parchment);}
+  .cat p{margin:0;font-size:14px;line-height:1.65;color:var(--parchment-dim);}
+
+  /* ---------- HISTOIRE / LORE BLOCK ---------- */
+  .lore-image{
+    position:relative;
+    width:100%;aspect-ratio:16/7;margin:0 0 34px;
+    background:
+      repeating-linear-gradient(135deg, rgba(36,26,12,0.05) 0 2px, transparent 2px 10px),
+      rgba(36,26,12,0.05);
+    border:1px dashed rgba(36,26,12,0.3);display:flex;align-items:center;justify-content:center;
+    color:#5a4a2c;font-family:'JetBrains Mono',monospace;font-size:12px;
+  }
+  .pull-quote{
+    border-left:3px solid var(--orange);padding:8px 0 8px 26px;margin:0 0 30px;
+    font-style:italic;font-size:17px;line-height:1.8;color:var(--parchment);
+  }
+
+  /* ---------- OBJECTIFS ---------- */
+  .obj-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;}
+  .obj-col h3{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.25em;
+    text-transform:uppercase;color:var(--green);margin:0 0 20px;
+  }
+  .obj-item{margin-bottom:22px;}
+  .obj-item h4{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.02em;margin:0 0 6px;color:var(--parchment);}
+  .obj-item p{margin:0;font-size:14px;line-height:1.7;color:var(--parchment-dim);}
+
+  /* ---------- SECRET ---------- */
+  .secret{
+    position:relative;
+    background:linear-gradient(135deg, rgba(201,104,43,0.08), rgba(61,107,63,0.08));
+    border:1px solid var(--orange-dark);padding:32px;
+  }
+  .secret .tag{color:var(--orange);}
+
+  footer{
+    text-align:center;padding:30px;font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.2em;color:var(--parchment-dim);opacity:.6;
+  }
+
+  @media(max-width:640px){
+    .dossier{grid-template-columns:1fr;}
+    .hrp-grid{grid-template-columns:1fr;}
+    .obj-cols{grid-template-columns:1fr;}
+  }
+  @media(max-width:900px) and (min-width:641px){
+    .obj-cols{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  @media(max-width:780px){
+    .fuda{width:78px;height:200px;}
+    .fuda .kanji-col{font-size:13px;letter-spacing:4px;}
+    .fuda .fuda-seal{width:30px;height:30px;bottom:10px;}
+  }
+  @media(max-width:520px){ .bg-fuda .fuda:nth-child(2){display:none;} }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<div class="bg-fuda" aria-hidden="true">
+  <div class="fuda" style="top:6%;left:4%;transform:rotate(-7deg);">
+    <div class="fuda-band"></div>
+    <div class="kanji-col">渦潮封</div>
+    <div class="fuda-seal"></div>
+    <div class="fuda-band bottom"></div>
+  </div>
+  <div class="fuda" style="top:38%;right:5%;transform:rotate(6deg);">
+    <div class="fuda-band"></div>
+    <div class="kanji-col">渦巻一族</div>
+    <div class="fuda-seal"></div>
+    <div class="fuda-band bottom"></div>
+  </div>
+  <div class="fuda" style="bottom:4%;left:9%;transform:rotate(4deg);">
+    <div class="fuda-band"></div>
+    <div class="kanji-col">式神封印</div>
+    <div class="fuda-seal"></div>
+    <div class="fuda-band bottom"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="seal on-dark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="50" cy="50" r="44" fill="none" stroke="#a4272c" stroke-width="3"/>
+    <circle cx="50" cy="50" r="37" fill="none" stroke="#a4272c" stroke-width="1.4"/>
+    <path d="M50,50 m0,-24 a24,24 0 1,1 -17,7" fill="none" stroke="#a4272c" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="50" y="88" text-anchor="middle" font-family="Zilla Slab, serif" font-size="9" fill="#a4272c" letter-spacing="2">封 印</text>
+  </svg>
+  <svg class="spiral" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100,100 m0,-70 a70,70 0 1,1 -49.5,20.5" fill="none" stroke="#c9682b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M100,100 m0,-46 a46,46 0 1,1 -32.5,13.5" fill="none" stroke="#f1e8d0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M100,100 m0,-22 a22,22 0 1,1 -15.5,6.5" fill="none" stroke="#3d6b3f" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <span class="eyebrow">Dossier confidentiel · Bureau des clans</span>
+  <h1>UZUMAKI<br><span>CANDIDATURE</span></h1>
+  <div class="kanji">渦 — tourbillon</div>
+  <p class="sub">« Là où le sang Uzumaki coule, la mer elle-même se souvient de nous. »</p>
+  <div class="scroll-cta" style="font-size:20px;font-weight:700;letter-spacing:.22em;">Khan Uzumaki</div>
+</div>
+
+<!-- IDENTITE RP -->
+<section>
+  <span class="tag">Roleplay</span>
+  <h2 class="title">Identité &amp; Statut</h2>
+  <div class="dossier parchment-tex">
+    <svg class="seal" style="top:-18px;right:-14px;width:80px;height:80px;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#a4272c" stroke-width="3"/>
+      <path d="M50,50 m0,-26 a26,26 0 1,1 -18.4,7.6" fill="none" stroke="#a4272c" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M50,50 m0,-12 a12,12 0 1,1 -8.5,3.5" fill="none" stroke="#a4272c" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div class="id-fields">
+      <div class="id-row"><span class="k">Nom complet</span><span class="v">Khan Uzumaki</span></div>
+      <div class="id-row"><span class="k">Âge RP</span><span class="v">9 ans</span></div>
+      <div class="id-row"><span class="k">Rang souhaité</span><span class="v">Genin</span></div>
+      <div class="id-row"><span class="k">Affiliation</span><span class="v">Clan Uzumaki · —</span></div>
+      <div class="id-row"><span class="k">Origine</span><span class="v">Uzushiogakure</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100,100 m0,-70 a70,70 0 1,1 -49.5,20.5" fill="none" stroke="#c9682b" stroke-width="10" stroke-linecap="round"/><path d="M100,100 m0,-46 a46,46 0 1,1 -32.5,13.5" fill="none" stroke="#f1e8d0" stroke-width="8" stroke-linecap="round"/><path d="M100,100 m0,-22 a22,22 0 1,1 -15.5,6.5" fill="none" stroke="#3d6b3f" stroke-width="6" stroke-linecap="round"/></svg></div>
+
+<!-- PSYCHOLOGIE -->
+<section>
+  <span class="tag">Psychologie</span>
+  <h2 class="title">Portrait intérieur</h2>
+  <p class="psy-quote">La colère au poing, la loyauté au cœur.</p>
+  <div class="lore"><p>Khan est quelqu'un qui a tendance à s'énerver rapidement lorsqu'il se sent provoqué ou lorsqu'une situation lui paraît injuste. Il prend facilement les choses à cœur, notamment les remarques et les critiques, même lorsqu'elles ne sont pas forcément mal intentionnées. Malgré cela, il est capable de prendre du recul et de réfléchir à ses erreurs une fois son calme retrouvé.</p>
+    <p>Il est particulièrement protecteur envers les personnes auxquelles il tient et supporte difficilement de voir quelqu'un être maltraité ou en difficulté sans pouvoir intervenir. Khan peut parfois se montrer têtu et avoir du mal à reconnaître immédiatement ses torts, mais il sait se remettre en question avec le temps.</p>
+    <p>Loyal et déterminé, il cherche constamment à progresser afin de devenir quelqu'un sur qui ses camarades peuvent compter. Il souhaite apprendre à mieux maîtriser ses émotions, à garder son sang-froid dans les situations difficiles et à transformer son caractère impulsif en une véritable force.</p>
+    </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100,100 m0,-70 a70,70 0 1,1 -49.5,20.5" fill="none" stroke="#c9682b" stroke-width="10" stroke-linecap="round"/><path d="M100,100 m0,-46 a46,46 0 1,1 -32.5,13.5" fill="none" stroke="#f1e8d0" stroke-width="8" stroke-linecap="round"/><path d="M100,100 m0,-22 a22,22 0 1,1 -15.5,6.5" fill="none" stroke="#3d6b3f" stroke-width="6" stroke-linecap="round"/></svg></div>
+
+<!-- LORE -->
+<section>
+  <span class="tag">Lore</span>
+  <h2 class="title">Histoire du personnage</h2>
+<div class="lore"><p>Khan Uzumaki est né au sein du clan Uzumaki et, dès son plus jeune âge, il s'est distingué par un tempérament particulièrement sensible. Depuis son enfance, Khan zozote lorsqu'il parle, ce qui lui a longtemps valu les moqueries des autres enfants. Certains se sont amusés à l'imiter ou à rire lorsqu'il prenait la parole, faisant de cette particularité une source constante de gêne pour lui.</p>
+    <p>Ces moqueries ont profondément marqué Khan. Il a progressivement développé une certaine appréhension lorsqu'il devait s'exprimer devant les autres, de peur d'être à nouveau ridiculisé. Il prenait chaque remarque à cœur et pouvait rapidement s'énerver lorsqu'une personne se moquait de sa manière de parler. Sa colère venait souvent davantage de la frustration et de la blessure qu'il ressentait que d'une réelle volonté de provoquer les autres.</p>
+    <p>Avec le temps, Khan a appris à vivre avec son zozotement, même si celui-ci reste encore une faiblesse à ses yeux. Il refuse cependant de laisser cette particularité définir qui il est. Il s'est alors forgé un caractère plus déterminé et a commencé à chercher d'autres moyens de prouver sa valeur.</p>
+    <p>Khan est également devenu quelqu'un de très protecteur envers les personnes qui l'entourent. Ayant lui-même connu les conséquences des moqueries et du rejet, il supporte difficilement de voir quelqu'un être humilié ou mis à l'écart. Il peut rapidement intervenir lorsqu'il estime qu'une personne dépasse les limites, quitte à perdre son calme.</p>
+    <p>Malgré son tempérament impulsif, Khan est loin d'être irréfléchi. Une fois la colère retombée, il prend le temps de réfléchir à ses actes et cherche à comprendre ses erreurs. Il souhaite apprendre à mieux contrôler ses émotions afin de ne plus laisser les moqueries ou les provocations décider de ses réactions.</p>
+    <p>Son héritage Uzumaki représente également une grande source de motivation. Khan s'est particulièrement intéressé au Fuinjutsu et aux différents arts de son clan, avec l'envie de développer ses propres compétences et de montrer qu'il ne se résume pas à son zozotement. Il souhaite devenir un shinobi capable de protéger les siens et de gagner le respect par ses actes plutôt que par ses paroles.</p>
+    <p>Aujourd'hui, Khan continue d'avancer malgré les difficultés qu'il a rencontrées durant son enfance. Il reste sensible aux paroles des autres et peut encore s'emporter rapidement, mais il cherche à transformer cette sensibilité en force. Son objectif est de devenir suffisamment compétent pour ne plus avoir besoin de prouver sa valeur à ceux qui se sont autrefois moqués de lui, mais simplement de la démontrer à travers ses actions.</p>
+    </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100,100 m0,-70 a70,70 0 1,1 -49.5,20.5" fill="none" stroke="#c9682b" stroke-width="10" stroke-linecap="round"/><path d="M100,100 m0,-46 a46,46 0 1,1 -32.5,13.5" fill="none" stroke="#f1e8d0" stroke-width="8" stroke-linecap="round"/><path d="M100,100 m0,-22 a22,22 0 1,1 -15.5,6.5" fill="none" stroke="#3d6b3f" stroke-width="6" stroke-linecap="round"/></svg></div>
+
+<!-- OBJECTIFS -->
+<section>
+  <span class="tag">Trajectoire</span>
+  <h2 class="title">Objectifs RP</h2>
+  <div class="obj-cols">
+    <div class="obj-col">
+      <h3>Court terme</h3>
+      <div class="obj-item">
+        <h4>Les bases du Fuinjutsu</h4>
+        <p>Khan souhaite avant tout apprendre les bases du Fuinjutsu et améliorer progressivement son contrôle du chakra.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Fondations martiales</h4>
+        <p>Il veut également perfectionner ses bases au combat, notamment dans le Taijutsu et le maniement des armes.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Dompter sa colère</h4>
+        <p>Il souhaite surtout apprendre à mieux contrôler sa colère afin de ne pas laisser ses émotions influencer ses décisions.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Préparer son entrée en stratégie</h4>
+        <p>Il souhaite également commencer à développer ses capacités de réflexion et d'analyse afin de pouvoir intégrer, à terme, la <strong>Section Stratégie Militaire</strong>. Khan considère cette section comme une réelle opportunité d'acquérir de l'expérience, d'apprendre à analyser une situation et de comprendre comment prendre les bonnes décisions lorsqu'il est sous pression.</p>
+      </div>
+    </div>
+
+    <div class="obj-col">
+      <h3>Moyen terme</h3>
+      <div class="obj-item">
+        <h4>Héritage du clan</h4>
+        <p>Khan souhaite approfondir ses connaissances sur le clan Uzumaki et découvrir les différents arts qui pourraient être liés à son héritage. Même si les connaissances actuelles concernant les Uzumaki sont limitées, il aimerait participer à la recherche et à la transmission de leur histoire, notamment en cherchant à comprendre leurs anciennes méthodes de Fuinjutsu, leurs traditions et les connaissances qui auraient pu être perdues au fil du temps.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Maîtrise du sceau</h4>
+        <p>Il souhaite également perfectionner son utilisation du Fuinjutsu afin de pouvoir employer les sceaux aussi bien au combat qu'en dehors. Il aimerait notamment apprendre à créer des sceaux capables de renforcer la défense, de contenir certaines menaces ou encore de préparer un terrain avant un affrontement.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Section Stratégie Militaire</h4>
+        <p>Khan souhaite parallèlement gagner de l'expérience au sein de la <strong>Section Stratégie Militaire</strong>. Il veut apprendre auprès de ninjas plus expérimentés, participer à la préparation de stratégies et améliorer sa capacité à analyser les forces et les faiblesses d'un adversaire. Son objectif est de devenir progressivement quelqu'un capable de réfléchir rapidement et de proposer des solutions utiles à son équipe.</p>
+      </div>
+    </div>
+
+    <div class="obj-col">
+      <h3>Long terme</h3>
+      <div class="obj-item">
+        <h4>Honorer le nom Uzumaki</h4>
+        <p>Khan souhaite devenir un ninja accompli et faire honneur au nom Uzumaki qu'il porte. Il aimerait atteindre un haut niveau de maîtrise du Fuinjutsu et contribuer à faire connaître davantage les arts et les connaissances de son clan.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Évoluer au sein de la stratégie</h4>
+        <p>À terme, il souhaite devenir un membre expérimenté de la <strong>Section Stratégie Militaire</strong>, capable de prendre des décisions importantes, d'élaborer des plans pour ses camarades et de garder son sang-froid même dans les situations les plus dangereuses. Il aimerait pouvoir évoluer au sein de cette section grâce à son expérience et à ses compétences, jusqu'à devenir un élément sur lequel ses supérieurs et ses camarades peuvent réellement compter.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Faire vivre le savoir Uzumaki</h4>
+        <p>Khan souhaite également contribuer à redonner de l'importance au savoir des Uzumaki. Il aimerait rechercher les anciennes connaissances du clan, développer de nouvelles méthodes de Fuinjutsu et transmettre ce qu'il aura appris aux générations suivantes.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Trouver un remède à son zozotement</h4>
+        <p>Enfin, Khan aimerait, avec le temps, <strong>chercher un moyen de réduire ou de corriger son zozotement</strong>. Ayant vécu de nombreuses moqueries à cause de sa façon de parler, il souhaite trouver une solution qui lui permettrait de s'exprimer plus facilement et avec davantage de confiance. Il pourrait notamment chercher à savoir si certaines connaissances médicales, techniques de contrôle du chakra ou anciennes connaissances des Uzumaki pourraient l'aider. Cette recherche représenterait pour lui un moyen de dépasser une difficulté qui l'accompagne depuis son enfance, sans pour autant oublier le chemin qu'il a parcouru pour apprendre à vivre avec.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>SERVEUR GMOD — NARUTO RP · CLAN UZUMAKI · DOSSIER GÉNÉRÉ POUR ÉVALUATION</footer>
+
+</body>
+</html>
